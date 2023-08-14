@@ -1,8 +1,6 @@
 <a name="readme-top"></a>
 
-# Hardware Setup
-
-## Guidance for first-time users
+# Guidance for first-time users
 
 If this is your first time using the eteeControllers, please visit our [eteeXR SteamVR guide page](https://eteexr.com/pages/eteecontroller-steamvr-guide) for more information on hardware setup.
 
@@ -20,7 +18,7 @@ If this is your first time using the eteeControllers, please visit our [eteeXR S
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Required Equipment
+# Required Equipment
 
 To interface with the etee OpenVR driver and SteamVR, you will need a minimum of:
 * 1x eteeController set:
@@ -35,7 +33,7 @@ To interface with the etee OpenVR driver and SteamVR, you will need a minimum of
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Firmware Versions
+# Firmware Versions
 
 The compatible device firmware versions required for this application are:
 
