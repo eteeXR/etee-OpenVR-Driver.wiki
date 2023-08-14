@@ -1,6 +1,6 @@
-# Serial Inputs & Data Packet Structure
+<a name="readme-top"></a>
 
-## About the eteeDongle Serial Communication
+# About the eteeDongle Serial Communication
 
 Data received from an eteeDongle can be either an etee data packet or lines of text written as a response to a user command or a hardware/firmware event. 
 
@@ -8,13 +8,15 @@ A data packet ends with a sequence `0xFFFF`, while lines of text end with `\r\n`
 
 The user can communicate with the eteeControllers through commands. An example of etee commands is starting and stopping data streams.
 
-## etee Packet Elements
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+# etee Packet Elements
 
 Each etee packet corresponds to one reading of data from left or right eteeController. One packet of data is `25 bytes` long in total. This includes 23 bytes for eteeController data and 2 delimiter bytes at the end of the packet. The packet delimiter is the sequence `x0FFFF`. A data packet contains tactile data and device state information.
 
 The following list describes the etee packet with parts grouped logically. The table below shows how and where the data appears in the packet.
 
-### 1. Tactile Data
+## 1. Tactile Data
 
 <p align="center">
   <img width="700" src="https://github.com/eteeXR/etee-Python-API/blob/main/img/etee-controller-sensors.jpg">
@@ -22,7 +24,7 @@ The following list describes the etee packet with parts grouped logically. The t
   <em>Tactile and sensing data from the eteeController.</em>
 </p>
 
-#### 1.1. Finger data
+### 1.1. Finger data
 
 > For each of thumb, index, middle, ring, pinky:
 > * **{finger}_pull (uint)** – First analog range corresponding to softer pressure of a finger, usually indicative of finger flexion.
@@ -30,7 +32,7 @@ The following list describes the etee packet with parts grouped logically. The t
 > * **{finger}_touched (bool)** – Boolean indicating a light touch of a finger on the eteeController.
 > * **{finger}_clicked (bool)** – Boolean indicating a harder press of a finger on the eteeController.
 
-#### 1.2. Trackpad:
+### 1.2. Trackpad:
 
 > * **trackpad_x (uint)** – X (horizontal) coordinate of the estimated thumb position on a trackpad.
 > * **trackpad_y (uint)** – Y (vertical) coordinate of the estimated thumb position on a trackpad.
@@ -39,21 +41,21 @@ The following list describes the etee packet with parts grouped logically. The t
 > * **trackpad_touched (bool)** – Boolean indicating a light touch of a thumb on the trackpad.
 > * **trackpad_clicked (bool)** – Boolean indicating a harder press of a thumb on the trackpad.
 
-#### 1.3. Slider (Integrated under the LED light):
+### 1.3. Slider (Integrated under the LED light):
 
 > * **slider_value (uint)** – Y (vertical) coordinate of the estimated touch position on the slider.
 > * **slider_touched (bool)** – Boolean indicating that the slider (any part) was touched.
 > * **slider_up_touched (bool)** – Boolean indicating that the upper part of the slider was touched.
 > * **slider_down_touched (bool)** – Boolean indicating that the lower part of the slider was touched.
 
-#### 1.4. Tracker:
+### 1.4. Tracker:
 
 > * **tracker_on (bool)** – Boolean indicating that a tracker is connected to the eteeController.
 > * **proximity_value (uint)** – Analog value corresponding to proximity to the tracker’s sensor.
 > * **proximity_touched (bool)** – Boolean indicating that a tracker’s proximity sensor is at touch level.
 > * **proximity_clicked (bool)** – Boolean indicating that a tracker’s proximity sensor is at click level.
 
-### 2. Gestures
+## 2. Gestures
 
 <p align="center">
   <img width="700" src="https://github.com/eteeXR/etee-Python-API/blob/main/img/etee-gestures.jpg">
@@ -68,34 +70,36 @@ For more detail information on how to perform the different gestures in VR, chec
   alt="Gesture based eteeController SteamVR">
 </a>
 
-#### 2.1. Grip Gesture
+### 2.1. Grip Gesture
 > Gesture triggered when squeezing all fingers around the eteeController. A grip gesture is defined by:
 > * **grip_pull (uint)** – First analog pressure range corresponding to light grip.
 > * **grip_force (uint)** – Second analog pressure range corresponding to hard grip.
 > * **grip_touched (bool)** – Light grip around the eteeController.
 > * **grip_clicked (bool)** – Grip gesture triggered.
 
-#### 2.2. Pinch Gesture
+### 2.2. Pinch Gesture
 > Gesture with trackpad/thumb and index fingers closed on the eteeController. There are 2 variations of pinch: trackpad (pinch with trackpad and index finger) and thumbfinger (pinch with thumb finger and index finger). A pinch gesture is defined by:
 > * **pinch_{variation}_pull (uint)** – Analog pressure range for the pinch gesture.
 > * **pinch_{variation}_clicked (bool)** – Pinch gesture variation triggered.
 
-#### 2.3. Point Gesture
+### 2.3. Point Gesture
 > Gesture with index finger extended and the others closed on the eteeController. There are 2 variations of point: exclude_trackpad (trackpad must not be touched) and independent (trackpad can be used alongside the gesture). A point gesture is defined by:
 > * **point_{variation}_clicked (bool)** – Point gesture variation triggered.
 
-### 3. Device State
+## 3. Device State
 > * is_right_hand (bool) – Boolean indicating whether the data packet comes from the right (1) or the left (0) eteeController.
 > * system_button (bool) – System button pressed.
 
-### 4. Battery State
+## 4. Battery State
 > * battery_level (uint) – Battery fuel gauge level.
 > * battery_charging (bool) – Boolean indicating if the device is plugged in and charging (true) or not (false).
 > * battery_charging_complete (bool) – Boolean indicating if the device has finished charging (true) or not (false).
 
-## Data Packet Structure
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-### Bit Locations
+# Data Packet Structure
+
+## Bit Locations
 
 The location of the parameters in the data packet can be found in the table below.
 
@@ -153,7 +157,7 @@ _**Note**_: When parsing the data, the parameter location within the data packet
 | 169 (21, 1), 7  | ring_force                     | uint | 0 – 126         |
 | 177 (22, 1), 7  | pinky_force                    | uint | 0 – 126         |
 
-### Data packet definition in the source code
+## Data packet definition in the source code
 
 The location of specific values in the data packet are defined in the [`EncodingManager.h`](../blob/main/include/Encode/EncodingManager.h) header file, inside of the [/include/Encode](../blob/main/include/Encode/) folder.
 
@@ -161,3 +165,5 @@ In this file, there are three main enum classes defining the data packet:
 * `InputSerialBytePosition`: Defines the byte where the parameter data is located.
 * `InputSerialBitPosition`: Defines the relative bit position within the byte.
 * `InputSerialBitLength`: Defines the length in bits for each parameter. Generally, the bool parameters are 1 bit, and the numerical/analog parameters are represented as uint8_t values of either 7 or 8 bits.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
